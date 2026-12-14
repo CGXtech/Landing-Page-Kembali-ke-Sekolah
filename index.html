@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jualan Kembali ke Sekolah — Kelengkapan Sekolah Terbaik 2026</title>
-<meta name="description" content="Promosi kembali ke sekolah! Diskaun sehingga 60% untuk beg, alat tulis, laptop, kasut, dan kelengkapan sekolah pilihan. Stok terhad.">
+<title>Jualan Kembali ke Sekolah</title>
+<meta name="description" content="Promosi kembali ke sekolah! kelengkapan sekolah jimat duit mak bapak. Stok terhad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -150,27 +150,20 @@
   .hero-visual{position:relative;display:grid;place-items:center;min-height:400px}
   .notebook{
     position:relative;width:min(100%,400px);
-    background:#fff;border-radius:26px;padding:30px;
+    background:#fff;border-radius:26px;padding:40px 30px;
     border:1.5px solid var(--line);
     box-shadow:0 40px 70px -35px rgba(20,27,45,.55);
     transform:rotate(2.5deg);
     background-image:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(47,111,237,.09) 33px 34px);
     background-position:0 76px;
+    display:grid;
+    place-items:center;
   }
   .notebook::before{
     content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;
     background:rgba(240,71,62,.28);
   }
-  .nb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-left:12px}
-  .nb-head span{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .nb-emoji{font-size:96px;text-align:center;margin:16px 0 18px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.16))}
-  .nb-rows{padding-left:12px;display:grid;gap:12px}
-  .nb-row{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:rgba(255,251,243,.85);border:1px solid var(--line);
-    border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;
-  }
-  .nb-row em{font-style:normal;color:var(--green);font-size:13px}
+  .nb-emoji{font-size:110px;text-align:center;margin:10px 0;filter:drop-shadow(0 16px 20px rgba(0,0,0,.16))}
 
   .float-tag{
     position:absolute;background:#fff;border-radius:14px;padding:10px 15px;
@@ -216,25 +209,82 @@
     position:relative;
   }
   .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#dcd3c0}
+
+  /* --- BINGKAI GAMBAR PRODUK --- */
   .card-thumb{
-    height:170px;display:grid;place-items:center;font-size:66px;position:relative;
-    background:linear-gradient(150deg,#FFF3D6,#FFE7E3);
+    height: 220px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: linear-gradient(150deg,#FFF3D6,#FFE7E3);
+    padding: 20px;
+    overflow: hidden;
   }
   .card:nth-child(2) .card-thumb{background:linear-gradient(150deg,#E4F0FF,#E9E3FF)}
   .card:nth-child(3) .card-thumb{background:linear-gradient(150deg,#E3F8EC,#E1F4FF)}
   .card:nth-child(4) .card-thumb{background:linear-gradient(150deg,#FFE9EC,#FFF3D6)}
   .card:nth-child(5) .card-thumb{background:linear-gradient(150deg,#E9E3FF,#E4F0FF)}
   .card:nth-child(6) .card-thumb{background:linear-gradient(150deg,#FFF6DE,#E3F8EC)}
+
+  /* --- CSS UNTUK GAMBAR PRODUK (TANPA ANIMASI) --- */
+  .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+  }
+
   .card-thumb .emoji{transition:transform .35s ease}
   .card:hover .card-thumb .emoji{transform:scale(1.12) rotate(-6deg)}
+
   .badge{
-    position:absolute;top:12px;left:12px;background:var(--red);color:#fff;
+    position:absolute;top:12px;left:12px;z-index:10;background:var(--red);color:#fff;
     font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:100px;
     letter-spacing:.03em;text-transform:uppercase;
   }
   .badge.blue{background:var(--blue)}
   .badge.green{background:var(--green)}
   .badge.purple{background:var(--purple)}
+
+  /* ---------- BADGE PLATFORM (LOGO KEDAI) ---------- */
+  .platform-badge{
+    position:absolute;
+    bottom:12px;
+    right:12px;
+    z-index:10;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:#fff;
+    color:#EE4D2D;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.02em;
+    padding:4px 10px 4px 4px;
+    border-radius:100px;
+    border:1px solid var(--line);
+    box-shadow:0 6px 16px -6px rgba(20,27,45,.4);
+    line-height:1;
+  }
+  .platform-badge .plat-icon{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#EE4D2D;
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:11px;
+    font-weight:900;
+    line-height:1;
+    flex-shrink:0;
+  }
+  .platform-badge.lazada{color:#0F146D;}
+  .platform-badge.lazada .plat-icon{background:#0F146D;}
+  .platform-badge.tiktok{color:#000;}
+  .platform-badge.tiktok .plat-icon{background:#000;}
+
   .card-body{padding:20px;display:flex;flex-direction:column;flex:1;gap:10px}
   .rating{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700}
   .rating .stars{color:var(--yellow);letter-spacing:1px}
@@ -268,22 +318,6 @@
   .b-item h3{font-size:17px;margin-bottom:7px}
   .b-item p{font-size:14px;color:var(--muted)}
 
-  /* ---------- TESTIMONIALS ---------- */
-  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .t-card{
-    background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
-    padding:26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;
-  }
-  .t-card .stars{color:var(--yellow);font-size:15px;letter-spacing:2px}
-  .t-card p{font-size:14.8px;color:#374151}
-  .t-user{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:6px}
-  .avatar{
-    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-    font-weight:800;font-size:15px;color:#fff;flex-shrink:0;
-  }
-  .t-user b{display:block;font-size:14px;line-height:1.3}
-  .t-user small{font-size:12.5px;color:var(--muted)}
-
   /* ---------- CTA ---------- */
   .cta-band{padding:0 0 76px}
   .cta-inner{
@@ -307,30 +341,9 @@
   .cta-note{margin-top:18px;font-size:13px;color:#9AA3B8;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
   .cta-note span{display:flex;align-items:center;gap:7px}
 
-  /* ---------- FAQ ---------- */
-  .faq-list{max-width:760px;margin:0 auto;display:grid;gap:12px}
-  .faq-item{
-    background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;
-    transition:border-color .2s,box-shadow .2s;
-  }
-  .faq-item.open{border-color:#d8cfba;box-shadow:var(--shadow-sm)}
-  .faq-q{
-    width:100%;background:none;border:none;font-family:inherit;cursor:pointer;
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:19px 22px;font-size:15.5px;font-weight:700;color:var(--ink);text-align:left;
-  }
-  .faq-q .ico{
-    width:26px;height:26px;border-radius:50%;background:var(--cream);border:1.5px solid var(--line);
-    display:grid;place-items:center;flex-shrink:0;font-size:16px;line-height:1;
-    transition:transform .28s ease,background .2s;
-  }
-  .faq-item.open .faq-q .ico{transform:rotate(45deg);background:var(--yellow);border-color:var(--yellow)}
-  .faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease}
-  .faq-a p{padding:0 22px 20px;font-size:14.5px;color:var(--muted)}
-
   /* ---------- FOOTER ---------- */
   footer{background:#fff;border-top:1.5px solid var(--line);padding:52px 0 32px}
-  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:36px}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;margin-bottom:36px}
   .f-brand p{font-size:14px;color:var(--muted);margin-top:14px;max-width:320px}
   .f-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:14px;font-weight:800}
   .f-col a{display:block;font-size:14.5px;font-weight:600;padding:6px 0;color:var(--ink);transition:color .2s}
@@ -366,7 +379,6 @@
     .hero-visual{min-height:auto;margin-top:6px}
     .products{grid-template-columns:repeat(2,1fr)}
     .b-grid{grid-template-columns:repeat(2,1fr)}
-    .t-grid{grid-template-columns:1fr}
     .f-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:720px){
@@ -394,7 +406,7 @@
 <body>
 
 <!-- TOP BAR -->
-<div class="topbar">🎉 JUALAN KEMBALI KE SEKOLAH — Diskaun sehingga <span>60%</span> + Penghantaran Percuma seluruh Malaysia</div>
+<div class="topbar">🎉 PROMOSI PAKAIAN SEKOLAH jimatan berganda</div>
 
 <!-- NAV -->
 <header class="nav">
@@ -403,8 +415,6 @@
     <nav class="nav-links">
       <a href="#produk">Produk</a>
       <a href="#kenapa">Kenapa Kami</a>
-      <a href="#testimoni">Testimoni</a>
-      <a href="#faq">Soalan Lazim</a>
     </nav>
     <a href="#produk" class="nav-cta">Ambil Promosi</a>
   </div>
@@ -415,8 +425,8 @@
   <div class="wrap hero-grid">
     <div>
       <div class="pill"><span class="dot">●</span> Promosi tamat dalam masa terhad</div>
-      <h1>Bersedia <span class="hl">Kembali ke Sekolah</span> dengan Gaya Baharu!</h1>
-      <p class="lead">Lengkapkan keperluan sekolah anak anda — beg kalis air, alat tulis lengkap, laptop pelajar, hingga kasut yang selesa. Semua dipilih rapi, kualiti terjamin, harga berpatutan.</p>
+      <h1>Barang Sekolah Murah <span class="hl">Berkualiti Tinggi</span> Dengan Gaya Baharu!</h1>
+      <p class="lead">Pada IBU BAPA cari pakaian murah baju sekolah anak, tapi nak rasa anak-anak selesa, ada senarai pakaian, alatan murah dan mesra poket untuk IBU BAPA beli.</p>
 
       <div class="hero-actions">
         <a href="#produk" class="btn btn-primary">
@@ -436,29 +446,14 @@
         </div>
       </div>
     </div>
-
-    <div class="hero-visual">
-      <div class="notebook">
-        <div class="nb-head"><span>Senarai Semak Sekolah</span><span>✅</span></div>
-        <div class="nb-emoji">🎒</div>
-        <div class="nb-rows">
-          <div class="nb-row">Beg Ransel Kalis Air <em>−46%</em></div>
-          <div class="nb-row">Set Alat Tulis 36 pcs <em>−47%</em></div>
-          <div class="nb-row">Kasut Sekolah Selesa <em>−41%</em></div>
-        </div>
-      </div>
-      <div class="float-tag t1"><span class="badge-dot" style="background:var(--green)"></span> Penghantaran Percuma</div>
-      <div class="float-tag t2"><span class="badge-dot" style="background:var(--yellow)"></span> ⭐ 4.9 / 5.0</div>
-      <div class="float-tag t3"><span class="badge-dot" style="background:var(--blue)"></span> 12,400+ Terjual</div>
-    </div>
   </div>
 </section>
 
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Penghantaran Percuma</span><span>Jaminan 30 Hari</span><span>Diskaun sehingga 60%</span><span>Boleh COD</span><span>Ansuran 0%</span><span>Ribuan Ulasan Positif</span>
-    <span>Penghantaran Percuma</span><span>Jaminan 30 Hari</span><span>Diskaun sehingga 60%</span><span>Boleh COD</span><span>Ansuran 0%</span><span>Ribuan Ulasan Positif</span>
+    <span>Vocher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh Paylater</span><span>Ribuan Ulasan Positif</span>
+    <span>Vocher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh Paylater</span><span>Ribuan Ulasan Positif</span>
   </div>
 </div>
 
@@ -475,12 +470,18 @@
 
       <!-- 1 -->
       <article class="card reveal">
-        <div class="card-thumb"><span class="badge">Paling Laris</span><span class="emoji">🎒</span></div>
+        <div class="card-thumb">
+          <span class="badge">Paling Laris</span>
+          <img src="https://down-my.img.susercontent.com/file/my-11134201-820ld-mve3csxre9sa51.webp" alt="Beg Ransel Kalis Air" class="product-img">
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
         <div class="card-body">
-          <div class="rating"><span class="stars">★★★★★</span> 4.9 (2,318)</div>
-          <h3>Beg Ransel Kalis Air 25L — Muat Laptop 14"</h3>
-          <div class="price"><span class="now">RM89.00</span><span class="was">RM159.00</span></div>
-          <a href="#" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 (6k+)</div>
+          <h3>Uniform Baju Sekolah kurung Putih"</h3>
+          <div class="price"><span class="now">RM25.80</span><span class="was">RM25.90</span></div>
+          <a href="https://s.shopee.com.my/5AumYTpmgZ" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
             Semak Harga di Kedai
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -489,7 +490,13 @@
 
       <!-- 2 -->
       <article class="card reveal">
-        <div class="card-thumb"><span class="badge blue">Jimat 47%</span><span class="emoji">✏️</span></div>
+        <div class="card-thumb">
+          <span class="badge blue">Jimat 47%</span>
+          <span class="emoji">✏️</span>
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★★</span> 4.8 (1,902)</div>
           <h3>Set Alat Tulis Lengkap 36 pcs untuk Sekolah</h3>
@@ -503,7 +510,13 @@
 
       <!-- 3 -->
       <article class="card reveal">
-        <div class="card-thumb"><span class="badge green">Ansuran 0%</span><span class="emoji">💻</span></div>
+        <div class="card-thumb">
+          <span class="badge green">Ansuran 0%</span>
+          <span class="emoji">💻</span>
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★☆</span> 4.7 (864)</div>
           <h3>Laptop Pelajar 14" RAM 8GB — Ringan & Pantas</h3>
@@ -517,7 +530,13 @@
 
       <!-- 4 -->
       <article class="card reveal">
-        <div class="card-thumb"><span class="badge">Kegemaran</span><span class="emoji">👟</span></div>
+        <div class="card-thumb">
+          <span class="badge">Kegemaran</span>
+          <span class="emoji">👟</span>
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★★</span> 4.8 (1,455)</div>
           <h3>Kasut Sekolah Ringan & Anti Licin — Uniseks</h3>
@@ -531,7 +550,13 @@
 
       <!-- 5 -->
       <article class="card reveal">
-        <div class="card-thumb"><span class="badge purple">Bonus</span><span class="emoji">🥤</span></div>
+        <div class="card-thumb">
+          <span class="badge purple">Bonus</span>
+          <span class="emoji">🥤</span>
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★★</span> 4.9 (2,041)</div>
           <h3>Tumbler + Kotak Makan Set — Bebas BPA</h3>
@@ -545,7 +570,13 @@
 
       <!-- 6 -->
       <article class="card reveal">
-        <div class="card-thumb"><span class="badge blue">Pakej Jimat</span><span class="emoji">📚</span></div>
+        <div class="card-thumb">
+          <span class="badge blue">Pakej Jimat</span>
+          <span class="emoji">📚</span>
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★☆</span> 4.7 (723)</div>
           <h3>Pakej Buku Tulis + Planner + Nota Lekat</h3>
@@ -577,55 +608,18 @@
       </div>
       <div class="b-item reveal">
         <div class="b-icon">🚚</div>
-        <h3>Penghantaran Percuma</h3>
+        <h3>Penghantaran Percuma Bergantung pada Akaun Anda</h3>
         <p>Bebas kos penghantaran ke seluruh Malaysia untuk produk bertanda promosi.</p>
       </div>
       <div class="b-item reveal">
         <div class="b-icon">🛡️</div>
-        <h3>Jaminan 30 Hari</h3>
-        <p>Rosak atau tidak seperti diiklankan? Boleh pulangkan atau tukar dalam 30 hari.</p>
+        <h3>Jaminan Berkualiti</h3>
+        <p>Rosak atau tidak seperti diiklankan? Boleh pulangkan terus dalam masa 15hari.</p>
       </div>
       <div class="b-item reveal">
         <div class="b-icon">💳</div>
         <h3>Bayaran Fleksibel</h3>
-        <p>COD, pindahan bank, e-dompet, hingga ansuran 0% tanpa kad kredit.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONI -->
-<section id="testimoni">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Kata Mereka</span>
-      <h2>12,400+ Ibu Bapa Sudah Membeli di Sini</h2>
-      <p>Kisah sebenar daripada mereka yang telah menyediakan kelengkapan sekolah anak-anak.</p>
-    </div>
-    <div class="t-grid">
-      <div class="t-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>"Beg ini memang kalis air, hari tu hujan lebat buku anak tetap kering. Jahitan kemas, harga jauh lebih murah daripada kedai biasa."</p>
-        <div class="t-user">
-          <div class="avatar" style="background:var(--blue)">RA</div>
-          <div><b>Rina Anggraini</b><small>Ibu kepada 2 anak — Bandung</small></div>
-        </div>
-      </div>
-      <div class="t-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>"Pesan set alat tulis untuk anak darjah 1. Lengkap sangat, terus boleh guna. Penghantaran cuma 2 hari sampai ke Johor Bahru."</p>
-        <div class="t-user">
-          <div class="avatar" style="background:var(--green)">DS</div>
-          <div><b>Dedi Saputra</b><small>Ayah kepada 1 anak — Johor Bahru</small></div>
-        </div>
-      </div>
-      <div class="t-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>"Awalnya ragu nak beli laptop online, tapi selepas baca ulasan di sini jadi yakin. Barang original, jaminan rasmi, ansuran 0% pula."</p>
-        <div class="t-user">
-          <div class="avatar" style="background:var(--purple)">MW</div>
-          <div><b>Maya Wulandari</b><small>Guru & Ibu — Kuala Lumpur</small></div>
-        </div>
+        <p>COD,Pay Latter, pindahan bank, e-dompet, hingga ansuran 0% tanpa kad kredit.</p>
       </div>
     </div>
   </div>
@@ -642,41 +636,13 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <div class="cta-note">
-        <span>✅ Tanpa perlu daftar</span>
+        <span>✅ dapatakan Vocher</span>
         <span>✅ Selamat & dipercayai</span>
         <span>✅ Boleh COD</span>
       </div>
     </div>
   </div>
 </div>
-
-<!-- FAQ -->
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Soalan Lazim</span>
-      <h2>Masih Ada Yang Ingin Ditanya?</h2>
-    </div>
-    <div class="faq-list">
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Adakah ini kedai rasmi?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Halaman ini ialah halaman syor affiliate. Setiap butang akan membawa anda ke kedai rasmi atau marketplace dipercayai tempat produk dijual. Transaksi sepenuhnya dilakukan di platform tersebut.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Berapa lama penghantaran?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Anggaran penghantaran 1–4 hari bekerja bergantung pada lokasi. Kebanyakan produk promosi sudah termasuk penghantaran percuma ke seluruh Malaysia.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Boleh pulangkan jika barang rosak?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Boleh. Produk dijamin pemulangan 30 hari. Cukup ajukan pemulangan melalui platform pembelian dengan menyertakan foto/video barang.</p></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Adakah harga boleh berubah?<span class="ico">+</span></button>
-        <div class="faq-a"><p>Ya, harga promosi bersifat sementara dan boleh berubah pada bila-bila masa. Harga terkini sentiasa dipaparkan selepas anda klik butang "Semak Harga di Kedai".</p></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- FOOTER -->
 <footer>
@@ -690,15 +656,6 @@
         <h4>Navigasi</h4>
         <a href="#produk">Produk</a>
         <a href="#kenapa">Kenapa Kami</a>
-        <a href="#testimoni">Testimoni</a>
-        <a href="#faq">Soalan Lazim</a>
-      </div>
-      <div class="f-col">
-        <h4>Bantuan</h4>
-        <a href="#">Cara Membeli</a>
-        <a href="#">Dasar Pemulangan</a>
-        <a href="#">Hubungi Kami</a>
-        <a href="#">Dasar Privasi</a>
       </div>
     </div>
 
@@ -708,7 +665,7 @@
 
     <div class="f-bottom">
       <div>© 2026 SediaSekolah. Hak cipta terpelihara.</div>
-      <div>Dibina dengan ❤️ untuk pelajar Malaysia</div>
+      <div>Dibina dengan ❤️ untuk ibu bapa ringan beban baju anak-anak</div>
     </div>
   </div>
 </footer>
@@ -752,25 +709,6 @@
     setInterval(tick, 1000);
   })();
 
-  /* ---------- FAQ ACCORDION ---------- */
-  document.querySelectorAll('.faq-item').forEach(item => {
-    const btn = item.querySelector('.faq-q');
-    const panel = item.querySelector('.faq-a');
-    btn.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(o => {
-        o.classList.remove('open');
-        o.querySelector('.faq-a').style.maxHeight = null;
-        o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
-      });
-      if (!isOpen) {
-        item.classList.add('open');
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-        btn.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-
   /* ---------- SCROLL REVEAL ---------- */
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
@@ -785,14 +723,13 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   /* ---------- AFFILIATE LINKS ---------- */
-  /* Ganti "#" pada class .affiliate-link dengan pautan affiliate anda */
   const AFFILIATE_LINKS = {
-    0: 'https://contoh-affiliate.com/beg-ransel',
-    1: 'https://contoh-affiliate.com/alat-tulis',
-    2: 'https://contoh-affiliate.com/laptop',
-    3: 'https://contoh-affiliate.com/kasut',
-    4: 'https://contoh-affiliate.com/tumbler',
-    5: 'https://contoh-affiliate.com/buku'
+    0: 'https://s.shopee.com.my/5AumYTpmgZ',
+    1: 'https://s.shopee.com.my/5qATLTcTHn',
+    2: 'https://s.shopee.com.my/gSNCJVmed',
+    3: 'https://s.shopee.com.my/AKcsiERN2b',
+    4: 'https://s.shopee.com.my/1CgPKE6LY',
+    5: 'https://s.shopee.com.my/5LEClGVT9v'
   };
   document.querySelectorAll('.affiliate-link').forEach((a, i) => {
     if (AFFILIATE_LINKS[i]) a.href = AFFILIATE_LINKS[i];
