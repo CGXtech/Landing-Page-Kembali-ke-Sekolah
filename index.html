@@ -74,8 +74,8 @@
   }
   .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(20,27,45,.9)}
 
-  /* ---------- HERO ---------- */
-  .hero{position:relative;padding:64px 0 40px;overflow:hidden}
+  /* ---------- HERO (CENTERED) ---------- */
+  .hero{position:relative;padding:80px 0 56px;overflow:hidden;text-align:center}
   .hero::before{
     content:"";position:absolute;width:620px;height:620px;top:-280px;right:-180px;
     background:radial-gradient(circle,rgba(255,201,60,.42),transparent 68%);
@@ -88,7 +88,12 @@
   }
   .hero-grid{
     position:relative;z-index:2;
-    display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    max-width:820px;
+    margin-inline:auto;
   }
 
   .pill{
@@ -114,9 +119,9 @@
     content:"";position:absolute;left:-2%;right:-2%;bottom:6px;height:38%;
     background:var(--yellow);border-radius:6px;z-index:-1;transform:rotate(-1.2deg);
   }
-  .hero p.lead{font-size:17.5px;color:var(--muted);max-width:520px;margin-bottom:30px}
+  .hero p.lead{font-size:17.5px;color:var(--muted);max-width:600px;margin:0 auto 30px}
 
-  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:34px}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
     padding:16px 30px;border-radius:100px;font-weight:800;font-size:15.5px;
@@ -134,7 +139,7 @@
   /* countdown */
   .countdown-box{
     background:#fff;border:1.5px dashed var(--line);border-radius:18px;
-    padding:16px 20px;display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;
+    padding:16px 20px;display:inline-flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
     box-shadow:var(--shadow-sm);
   }
   .cd-label{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
@@ -146,40 +151,9 @@
   .cd-unit b{display:block;font-family:'Fredoka',sans-serif;font-size:22px;font-weight:600;line-height:1.1}
   .cd-unit small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
 
-  /* hero visual */
-  .hero-visual{position:relative;display:grid;place-items:center;min-height:400px}
-  .notebook{
-    position:relative;width:min(100%,400px);
-    background:#fff;border-radius:26px;padding:40px 30px;
-    border:1.5px solid var(--line);
-    box-shadow:0 40px 70px -35px rgba(20,27,45,.55);
-    transform:rotate(2.5deg);
-    background-image:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(47,111,237,.09) 33px 34px);
-    background-position:0 76px;
-    display:grid;
-    place-items:center;
-  }
-  .notebook::before{
-    content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;
-    background:rgba(240,71,62,.28);
-  }
-  .nb-emoji{font-size:110px;text-align:center;margin:10px 0;filter:drop-shadow(0 16px 20px rgba(0,0,0,.16))}
-
-  .float-tag{
-    position:absolute;background:#fff;border-radius:14px;padding:10px 15px;
-    box-shadow:var(--shadow);border:1px solid var(--line);
-    font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px;
-  }
-  .float-tag.t1{top:6%;left:-4%;transform:rotate(-7deg);animation:float1 5s ease-in-out infinite}
-  .float-tag.t2{bottom:14%;right:-5%;transform:rotate(6deg);animation:float2 6s ease-in-out infinite}
-  .float-tag.t3{bottom:-3%;left:6%;transform:rotate(-4deg);animation:float1 7s ease-in-out infinite}
-  .float-tag .badge-dot{width:9px;height:9px;border-radius:50%}
-  @keyframes float1{0%,100%{translate:0 0}50%{translate:0 -12px}}
-  @keyframes float2{0%,100%{translate:0 0}50%{translate:0 10px}}
-
   /* ---------- MARQUEE ---------- */
   .marquee{
-    margin-top:26px;border-block:1.5px solid var(--line);background:#fff;
+    margin-top:10px;border-block:1.5px solid var(--line);background:#fff;
     overflow:hidden;padding:14px 0;
   }
   .marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 28s linear infinite}
@@ -234,8 +208,7 @@
     filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
   }
 
-  .card-thumb .emoji{transition:transform .35s ease}
-  .card:hover .card-thumb .emoji{transform:scale(1.12) rotate(-6deg)}
+  .card-thumb .emoji{font-size:66px;display:grid;place-items:center;}
 
   .badge{
     position:absolute;top:12px;left:12px;z-index:10;background:var(--red);color:#fff;
@@ -342,12 +315,7 @@
   .cta-note span{display:flex;align-items:center;gap:7px}
 
   /* ---------- FOOTER ---------- */
-  footer{background:#fff;border-top:1.5px solid var(--line);padding:52px 0 32px}
-  .f-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;margin-bottom:36px}
-  .f-brand p{font-size:14px;color:var(--muted);margin-top:14px;max-width:320px}
-  .f-col h4{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:14px;font-weight:800}
-  .f-col a{display:block;font-size:14.5px;font-weight:600;padding:6px 0;color:var(--ink);transition:color .2s}
-  .f-col a:hover{color:var(--blue)}
+  footer{background:#fff;border-top:1.5px solid var(--line);padding:36px 0 28px}
   .disclosure{
     background:var(--cream);border:1.5px dashed var(--line);border-radius:14px;
     padding:16px 20px;font-size:13px;color:var(--muted);margin-bottom:24px;
@@ -374,28 +342,23 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:980px){
-    .hero-grid{grid-template-columns:1fr;gap:52px}
-    .hero p.lead{max-width:none}
-    .hero-visual{min-height:auto;margin-top:6px}
     .products{grid-template-columns:repeat(2,1fr)}
     .b-grid{grid-template-columns:repeat(2,1fr)}
-    .f-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:720px){
     .nav-links{display:none}
     section{padding:58px 0}
-    .hero{padding:44px 0 30px}
+    .hero{padding:44px 0 34px}
+    .hero-actions{flex-direction:column;width:100%;max-width:320px;margin-inline:auto}
+    .hero-actions .btn{width:100%}
     .products{grid-template-columns:1fr}
     .b-grid{grid-template-columns:1fr}
     .cta-inner{padding:44px 24px;border-radius:24px}
-    .f-grid{grid-template-columns:1fr}
-    .float-tag.t1{left:-2%;font-size:12px;padding:8px 12px}
-    .float-tag.t2{right:-2%;font-size:12px;padding:8px 12px}
-    .float-tag.t3{display:none}
     .mobile-cta{display:block}
     body{padding-bottom:76px}
-    .countdown-box{width:100%;justify-content:space-between;gap:12px}
-    .cd-unit{min-width:48px}
+    .countdown-box{width:100%;justify-content:center;gap:12px;padding:14px}
+    .cd-timer{width:100%;justify-content:space-between}
+    .cd-unit{min-width:48px;flex:1}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -420,30 +383,28 @@
   </div>
 </header>
 
-<!-- HERO -->
+<!-- HERO (TERUS KE TENGAH) -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <div class="pill"><span class="dot">●</span> Promosi tamat dalam masa terhad</div>
-      <h1>Barang Sekolah Murah <span class="hl">Berkualiti Tinggi</span> Dengan Gaya Baharu!</h1>
-      <p class="lead">Pada IBU BAPA cari pakaian murah baju sekolah anak, tapi nak rasa anak-anak selesa, ada senarai pakaian, alatan murah dan mesra poket untuk IBU BAPA beli.</p>
+    <div class="pill"><span class="dot">●</span> Promosi tamat dalam masa terhad</div>
+    <h1>Barang Sekolah Murah <span class="hl">Berkualiti Tinggi</span> Dengan Gaya Baharu!</h1>
+    <p class="lead">Pada IBU BAPA cari pakaian murah baju sekolah anak, tapi nak rasa anak-anak selesa, ada senarai pakaian, alatan murah dan mesra poket untuk IBU BAPA beli.</p>
 
-      <div class="hero-actions">
-        <a href="#produk" class="btn btn-primary">
-          Lihat Semua Promosi
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="#kenapa" class="btn btn-ghost">Kenapa SediaSekolah?</a>
-      </div>
+    <div class="hero-actions">
+      <a href="#produk" class="btn btn-primary">
+        Lihat Semua Promosi
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#kenapa" class="btn btn-ghost">Kenapa SediaSekolah?</a>
+    </div>
 
-      <div class="countdown-box">
-        <div class="cd-label">Harga naik dalam</div>
-        <div class="cd-timer" id="countdown">
-          <div class="cd-unit"><b id="cd-d">00</b><small>Hari</small></div>
-          <div class="cd-unit"><b id="cd-h">00</b><small>Jam</small></div>
-          <div class="cd-unit"><b id="cd-m">00</b><small>Minit</small></div>
-          <div class="cd-unit"><b id="cd-s">00</b><small>Detik</small></div>
-        </div>
+    <div class="countdown-box">
+      <div class="cd-label">Harga naik dalam</div>
+      <div class="cd-timer" id="countdown">
+        <div class="cd-unit"><b id="cd-d">00</b><small>Hari</small></div>
+        <div class="cd-unit"><b id="cd-h">00</b><small>Jam</small></div>
+        <div class="cd-unit"><b id="cd-m">00</b><small>Minit</small></div>
+        <div class="cd-unit"><b id="cd-s">00</b><small>Detik</small></div>
       </div>
     </div>
   </div>
@@ -647,18 +608,6 @@
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
-    <div class="f-grid">
-      <div class="f-brand">
-        <div class="logo"><div class="mark">🎒</div> SediaSekolah</div>
-        <p>Syor kelengkapan sekolah pilihan untuk membantu ibu bapa menyediakan tahun ajaran baharu dengan lebih mudah dan berjimat.</p>
-      </div>
-      <div class="f-col">
-        <h4>Navigasi</h4>
-        <a href="#produk">Produk</a>
-        <a href="#kenapa">Kenapa Kami</a>
-      </div>
-    </div>
-
     <div class="disclosure">
       <b>Pendedahan Affiliate:</b> Halaman ini mengandungi pautan affiliate. Jika anda membeli melalui pautan di halaman ini, kami mungkin menerima komisen kecil tanpa kos tambahan kepada anda. Harga yang anda bayar tetap sama.
     </div>
