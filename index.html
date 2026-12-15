@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jualan Kembali ke Sekolah</title>
-<meta name="description" content="Promosi kembali ke sekolah! kelengkapan sekolah jimat duit mak bapak. Stok terhad.">
+<title>Jualan Kembali ke Sekolah | SediaSekolah</title>
+<meta name="description" content="Promosi kembali ke sekolah! Kelengkapan sekolah jimat duit ibu bapa. Stok terhad.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -114,7 +114,7 @@
   }
 
   .hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:700;margin-bottom:20px}
-  .hl{position:relative;display:inline-block;white-space:nowrap}
+  .hl{position:relative;display:inline-block;white-space:nowrap;isolation:isolate}
   .hl::after{
     content:"";position:absolute;left:-2%;right:-2%;bottom:6px;height:38%;
     background:var(--yellow);border-radius:6px;z-index:-1;transform:rotate(-1.2deg);
@@ -156,7 +156,7 @@
     margin-top:10px;border-block:1.5px solid var(--line);background:#fff;
     overflow:hidden;padding:14px 0;
   }
-  .marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 28s linear infinite}
+  .marquee-track{display:flex;gap:56px;width:max-content;padding-right:56px;animation:scroll 28s linear infinite}
   .marquee-track span{
     font-family:'Fredoka',sans-serif;font-size:15px;font-weight:500;color:var(--muted);
     display:flex;align-items:center;gap:10px;white-space:nowrap;
@@ -165,7 +165,7 @@
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   /* ---------- SECTION BASE ---------- */
-  section{padding:76px 0}
+  section{padding:76px 0;scroll-margin-top:80px}
   .sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
   .kicker{
     display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;
@@ -200,7 +200,7 @@
   .card:nth-child(5) .card-thumb{background:linear-gradient(150deg,#E9E3FF,#E4F0FF)}
   .card:nth-child(6) .card-thumb{background:linear-gradient(150deg,#FFF6DE,#E3F8EC)}
 
-  /* --- CSS UNTUK GAMBAR PRODUK (TANPA ANIMASI) --- */
+  /* --- GAMBAR PRODUK --- */
   .product-img {
     width: 100%;
     height: 100%;
@@ -349,6 +349,7 @@
     .nav-links{display:none}
     section{padding:58px 0}
     .hero{padding:44px 0 34px}
+    .hl{white-space:normal}
     .hero-actions{flex-direction:column;width:100%;max-width:320px;margin-inline:auto}
     .hero-actions .btn{width:100%}
     .products{grid-template-columns:1fr}
@@ -369,7 +370,7 @@
 <body>
 
 <!-- TOP BAR -->
-<div class="topbar">🎉 PROMOSI PAKAIAN SEKOLAH jimatan berganda</div>
+<div class="topbar">🎉 PROMOSI PAKAIAN SEKOLAH — <span>JIMAT BERGANDA!</span></div>
 
 <!-- NAV -->
 <header class="nav">
@@ -383,12 +384,12 @@
   </div>
 </header>
 
-<!-- HERO (TERUS KE TENGAH) -->
+<!-- HERO -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="pill"><span class="dot">●</span> Promosi tamat dalam masa terhad</div>
+    <div class="pill"><span class="dot" aria-hidden="true"></span> Promosi tamat dalam masa terhad</div>
     <h1>Barang Sekolah Murah <span class="hl">Berkualiti Tinggi</span> Dengan Gaya Baharu!</h1>
-    <p class="lead">Pada IBU BAPA cari pakaian murah baju sekolah anak, tapi nak rasa anak-anak selesa, ada senarai pakaian, alatan murah dan mesra poket untuk IBU BAPA beli.</p>
+    <p class="lead">Untuk ibu bapa yang mencari pakaian sekolah murah tapi mahu anak selesa dan bergaya — ini senarai kelengkapan sekolah murah dan mesra poket untuk anda.</p>
 
     <div class="hero-actions">
       <a href="#produk" class="btn btn-primary">
@@ -413,8 +414,8 @@
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Vocher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh Paylater</span><span>Ribuan Ulasan Positif</span>
-    <span>Vocher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh Paylater</span><span>Ribuan Ulasan Positif</span>
+    <span>Voucher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh PayLater</span><span>Ribuan Ulasan Positif</span>
+    <span>Voucher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh PayLater</span><span>Ribuan Ulasan Positif</span>
   </div>
 </div>
 
@@ -433,16 +434,16 @@
       <article class="card reveal">
         <div class="card-thumb">
           <span class="badge">Paling Laris</span>
-          <img src="https://down-my.img.susercontent.com/file/my-11134201-820ld-mve3csxre9sa51.webp" alt="Beg Ransel Kalis Air" class="product-img">
+          <img src="https://down-my.img.susercontent.com/file/my-11134201-820ld-mve3csxre9sa51.webp" alt="Uniform Baju Sekolah Kurung Putih" class="product-img" loading="lazy" decoding="async">
           <span class="platform-badge" aria-label="Dijual di Shopee">
             <span class="plat-icon">S</span> Shopee
           </span>
         </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★★</span> 4.9 (6k+)</div>
-          <h3>Uniform Baju Sekolah kurung Putih"</h3>
+          <h3>Uniform Baju Sekolah Kurung Putih</h3>
           <div class="price"><span class="now">RM25.80</span><span class="was">RM25.90</span></div>
-          <a href="https://s.shopee.com.my/5AumYTpmgZ" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
+          <a href="https://s.shopee.com.my/5AumYTpmgZ" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
             Semak Harga di Kedai
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -462,7 +463,7 @@
           <div class="rating"><span class="stars">★★★★★</span> 4.8 (1,902)</div>
           <h3>Set Alat Tulis Lengkap 36 pcs untuk Sekolah</h3>
           <div class="price"><span class="now">RM39.00</span><span class="was">RM69.00</span></div>
-          <a href="#" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
+          <a href="https://s.shopee.com.my/5qATLTcTHn" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
             Semak Harga di Kedai
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -480,9 +481,9 @@
         </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★☆</span> 4.7 (864)</div>
-          <h3>Laptop Pelajar 14" RAM 8GB — Ringan & Pantas</h3>
+          <h3>Laptop Pelajar 14" RAM 8GB — Ringan &amp; Pantas</h3>
           <div class="price"><span class="now">RM1,999.00</span><span class="was">RM2,599.00</span></div>
-          <a href="#" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
+          <a href="https://s.shopee.com.my/gSNCJVmed" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
             Semak Harga di Kedai
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -500,9 +501,9 @@
         </div>
         <div class="card-body">
           <div class="rating"><span class="stars">★★★★★</span> 4.8 (1,455)</div>
-          <h3>Kasut Sekolah Ringan & Anti Licin — Uniseks</h3>
+          <h3>Kasut Sekolah Ringan &amp; Anti Licin — Uniseks</h3>
           <div class="price"><span class="now">RM79.00</span><span class="was">RM129.00</span></div>
-          <a href="#" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
+          <a href="https://s.shopee.com.my/AKcsiERN2b" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
             Semak Harga di Kedai
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -522,7 +523,7 @@
           <div class="rating"><span class="stars">★★★★★</span> 4.9 (2,041)</div>
           <h3>Tumbler + Kotak Makan Set — Bebas BPA</h3>
           <div class="price"><span class="now">RM49.00</span><span class="was">RM89.00</span></div>
-          <a href="#" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
+          <a href="https://s.shopee.com.my/1CgPKE6LY" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
             Semak Harga di Kedai
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -542,7 +543,7 @@
           <div class="rating"><span class="stars">★★★★☆</span> 4.7 (723)</div>
           <h3>Pakej Buku Tulis + Planner + Nota Lekat</h3>
           <div class="price"><span class="now">RM22.00</span><span class="was">RM45.00</span></div>
-          <a href="#" class="card-btn affiliate-link" rel="nofollow sponsored noopener" target="_blank">
+          <a href="https://s.shopee.com.my/5LEClGVT9v" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
             Semak Harga di Kedai
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -569,18 +570,18 @@
       </div>
       <div class="b-item reveal">
         <div class="b-icon">🚚</div>
-        <h3>Penghantaran Percuma Bergantung pada Akaun Anda</h3>
-        <p>Bebas kos penghantaran ke seluruh Malaysia untuk produk bertanda promosi.</p>
+        <h3>Penghantaran Percuma</h3>
+        <p>Bebas kos penghantaran ke seluruh Malaysia untuk produk bertanda promosi (tertakluk pada akaun anda).</p>
       </div>
       <div class="b-item reveal">
         <div class="b-icon">🛡️</div>
         <h3>Jaminan Berkualiti</h3>
-        <p>Rosak atau tidak seperti diiklankan? Boleh pulangkan terus dalam masa 15hari.</p>
+        <p>Rosak atau tidak seperti diiklankan? Boleh pulangkan dalam masa 15 hari.</p>
       </div>
       <div class="b-item reveal">
         <div class="b-icon">💳</div>
         <h3>Bayaran Fleksibel</h3>
-        <p>COD,Pay Latter, pindahan bank, e-dompet, hingga ansuran 0% tanpa kad kredit.</p>
+        <p>COD, PayLater, pindahan bank, e-dompet, hingga ansuran 0% tanpa kad kredit.</p>
       </div>
     </div>
   </div>
@@ -597,8 +598,8 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <div class="cta-note">
-        <span>✅ dapatakan Vocher</span>
-        <span>✅ Selamat & dipercayai</span>
+        <span>✅ Dapatkan Voucher</span>
+        <span>✅ Selamat &amp; dipercayai</span>
         <span>✅ Boleh COD</span>
       </div>
     </div>
@@ -614,7 +615,7 @@
 
     <div class="f-bottom">
       <div>© 2026 SediaSekolah. Hak cipta terpelihara.</div>
-      <div>Dibina dengan ❤️ untuk ibu bapa ringan beban baju anak-anak</div>
+      <div>Dibina dengan ❤️ untuk ibu bapa — ringankan beban anak-anak ke sekolah</div>
     </div>
   </div>
 </footer>
@@ -671,7 +672,7 @@
 
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  /* ---------- AFFILIATE LINKS ---------- */
+  /* ---------- AFFILIATE LINKS (sumber tunggal, kemas kini di sini) ---------- */
   const AFFILIATE_LINKS = {
     0: 'https://s.shopee.com.my/5AumYTpmgZ',
     1: 'https://s.shopee.com.my/5qATLTcTHn',
