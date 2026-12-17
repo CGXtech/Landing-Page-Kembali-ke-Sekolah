@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jualan Kembali ke Sekolah | SediaSekolah</title>
+<meta name="description" content="Promosi kembali ke sekolah! Kelengkapan sekolah jimat duit ibu bapa. Stok terhad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --cream:#FFFBF3;
+    --paper:#FFFFFF;
+    --ink:#141B2D;
+    --muted:#5B6478;
+    --yellow:#FFC93C;
+    --blue:#2F6FED;
+    --red:#F0473E;
+    --green:#16A34A;
+    --purple:#7C5CFC;
+    --line:#EDE6D8;
+    --radius:22px;
+    --shadow-sm:0 6px 18px -10px rgba(20,27,45,.35);
+    --shadow:0 20px 45px -22px rgba(20,27,45,.45);
+    --max:1160px;
+  }
+
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  h1,h2,h3,.display{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:20px}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    background:var(--ink);color:#fff;font-size:13px;font-weight:600;
+    text-align:center;padding:9px 16px;letter-spacing:.02em;
+  }
+  .topbar span{color:var(--yellow)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,251,243,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka',sans-serif;font-size:21px;font-weight:700}
+  .logo .mark{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--yellow),#FF9F1C);
+    box-shadow:0 6px 14px -6px rgba(255,159,28,.9);
+    font-size:19px;transform:rotate(-6deg);
+  }
+  .nav-links{display:flex;gap:28px;font-size:14.5px;font-weight:600;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    background:var(--ink);color:#fff;padding:11px 20px;border-radius:100px;
+    font-size:14px;font-weight:700;transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(20,27,45,.9)}
+
+  /* ---------- HERO (CENTERED) ---------- */
+  .hero{position:relative;padding:80px 0 56px;overflow:hidden;text-align:center}
+  .hero::before{
+    content:"";position:absolute;width:620px;height:620px;top:-280px;right:-180px;
+    background:radial-gradient(circle,rgba(255,201,60,.42),transparent 68%);
+    filter:blur(10px);pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;width:520px;height:520px;bottom:-300px;left:-200px;
+    background:radial-gradient(circle,rgba(47,111,237,.22),transparent 68%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    max-width:820px;
+    margin-inline:auto;
+  }
+
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;
+    background:#fff;border:1.5px solid var(--line);
+    padding:8px 16px 8px 10px;border-radius:100px;
+    font-size:13px;font-weight:700;color:var(--ink);
+    box-shadow:var(--shadow-sm);margin-bottom:22px;
+  }
+  .pill .dot{
+    width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;
+    display:grid;place-items:center;font-size:11px;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(240,71,62,.55)}
+    50%{box-shadow:0 0 0 9px rgba(240,71,62,0)}
+  }
+
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:700;margin-bottom:20px}
+  .hl{position:relative;display:inline-block;white-space:nowrap;isolation:isolate}
+  .hl::after{
+    content:"";position:absolute;left:-2%;right:-2%;bottom:6px;height:38%;
+    background:var(--yellow);border-radius:6px;z-index:-1;transform:rotate(-1.2deg);
+  }
+  .hero p.lead{font-size:17.5px;color:var(--muted);max-width:600px;margin:0 auto 30px}
+
+  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 30px;border-radius:100px;font-weight:800;font-size:15.5px;
+    border:2px solid transparent;cursor:pointer;transition:all .22s ease;
+    font-family:inherit;
+  }
+  .btn-primary{
+    background:var(--ink);color:#fff;
+    box-shadow:0 14px 26px -14px rgba(20,27,45,.95);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 34px -14px rgba(20,27,45,.95)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--ink)}
+
+  /* countdown */
+  .countdown-box{
+    background:#fff;border:1.5px dashed var(--line);border-radius:18px;
+    padding:16px 20px;display:inline-flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .cd-label{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+  .cd-timer{display:flex;gap:8px}
+  .cd-unit{
+    min-width:54px;text-align:center;background:var(--cream);border-radius:12px;
+    padding:6px 8px;border:1px solid var(--line);
+  }
+  .cd-unit b{display:block;font-family:'Fredoka',sans-serif;font-size:22px;font-weight:600;line-height:1.1}
+  .cd-unit small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    margin-top:10px;border-block:1.5px solid var(--line);background:#fff;
+    overflow:hidden;padding:14px 0;
+  }
+  .marquee-track{display:flex;gap:56px;width:max-content;padding-right:56px;animation:scroll 28s linear infinite}
+  .marquee-track span{
+    font-family:'Fredoka',sans-serif;font-size:15px;font-weight:500;color:var(--muted);
+    display:flex;align-items:center;gap:10px;white-space:nowrap;
+  }
+  .marquee-track span::before{content:"✦";color:var(--yellow);font-size:14px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION BASE ---------- */
+  section{padding:76px 0;scroll-margin-top:80px}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+  .kicker{
+    display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--blue);margin-bottom:12px;
+  }
+  .sec-head h2{font-size:clamp(1.75rem,3.6vw,2.6rem);margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:16px}
+
+  /* ---------- PRODUCTS ---------- */
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .28s ease,box-shadow .28s ease,border-color .28s;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#dcd3c0}
+
+  /* --- BINGKAI GAMBAR PRODUK --- */
+  .card-thumb{
+    height: 220px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    background: linear-gradient(150deg,#FFF3D6,#FFE7E3);
+    padding: 20px;
+    overflow: hidden;
+  }
+  .card:nth-child(2) .card-thumb{background:linear-gradient(150deg,#E4F0FF,#E9E3FF)}
+  .card:nth-child(3) .card-thumb{background:linear-gradient(150deg,#E3F8EC,#E1F4FF)}
+  .card:nth-child(4) .card-thumb{background:linear-gradient(150deg,#FFE9EC,#FFF3D6)}
+  .card:nth-child(5) .card-thumb{background:linear-gradient(150deg,#E9E3FF,#E4F0FF)}
+  .card:nth-child(6) .card-thumb{background:linear-gradient(150deg,#FFF6DE,#E3F8EC)}
+
+  /* --- GAMBAR PRODUK --- */
+  .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+  }
+
+  .card-thumb .emoji{font-size:66px;display:grid;place-items:center;}
+
+  .badge{
+    position:absolute;top:12px;left:12px;z-index:10;background:var(--red);color:#fff;
+    font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:100px;
+    letter-spacing:.03em;text-transform:uppercase;
+  }
+  .badge.blue{background:var(--blue)}
+  .badge.green{background:var(--green)}
+  .badge.purple{background:var(--purple)}
+
+  /* ---------- BADGE PLATFORM (LOGO KEDAI) ---------- */
+  .platform-badge{
+    position:absolute;
+    bottom:12px;
+    right:12px;
+    z-index:10;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:#fff;
+    color:#EE4D2D;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.02em;
+    padding:4px 10px 4px 4px;
+    border-radius:100px;
+    border:1px solid var(--line);
+    box-shadow:0 6px 16px -6px rgba(20,27,45,.4);
+    line-height:1;
+  }
+  .platform-badge .plat-icon{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#EE4D2D;
+    color:#fff;
+    display:grid;
+    place-items:center;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:11px;
+    font-weight:900;
+    line-height:1;
+    flex-shrink:0;
+  }
+  .platform-badge.lazada{color:#0F146D;}
+  .platform-badge.lazada .plat-icon{background:#0F146D;}
+  .platform-badge.tiktok{color:#000;}
+  .platform-badge.tiktok .plat-icon{background:#000;}
+
+  .card-body{padding:20px;display:flex;flex-direction:column;flex:1;gap:10px}
+  .rating{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .rating .stars{color:var(--yellow);letter-spacing:1px}
+  .card h3{font-size:17px;font-weight:600;line-height:1.35}
+  .price{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:6px}
+  .price .now{font-family:'Fredoka',sans-serif;font-size:23px;font-weight:600;color:var(--ink)}
+  .price .was{font-size:13.5px;color:#9AA1B1;text-decoration:line-through;font-weight:600}
+  .card-btn{
+    margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--cream);border:1.5px solid var(--line);border-radius:100px;
+    padding:13px;font-weight:800;font-size:14.5px;color:var(--ink);
+    transition:all .22s;
+  }
+  .card:hover .card-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .card-btn svg{transition:transform .22s}
+  .card:hover .card-btn svg{transform:translateX(4px)}
+
+  /* ---------- BENEFITS ---------- */
+  .benefits{background:#fff;border-block:1.5px solid var(--line)}
+  .b-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .b-item{
+    padding:26px 22px;border-radius:var(--radius);background:var(--cream);
+    border:1.5px solid var(--line);transition:transform .25s,box-shadow .25s;
+  }
+  .b-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm)}
+  .b-icon{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    font-size:24px;margin-bottom:16px;background:#fff;border:1.5px solid var(--line);
+    box-shadow:var(--shadow-sm);
+  }
+  .b-item h3{font-size:17px;margin-bottom:7px}
+  .b-item p{font-size:14px;color:var(--muted)}
+
+  /* ---------- CTA ---------- */
+  .cta-band{padding:0 0 76px}
+  .cta-inner{
+    position:relative;overflow:hidden;
+    background:var(--ink);color:#fff;border-radius:32px;
+    padding:60px 48px;text-align:center;
+  }
+  .cta-inner::before{
+    content:"";position:absolute;width:420px;height:420px;top:-200px;right:-120px;
+    background:radial-gradient(circle,rgba(255,201,60,.35),transparent 70%);
+  }
+  .cta-inner::after{
+    content:"";position:absolute;width:360px;height:360px;bottom:-220px;left:-100px;
+    background:radial-gradient(circle,rgba(47,111,237,.4),transparent 70%);
+  }
+  .cta-inner > *{position:relative;z-index:2}
+  .cta-inner h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:16px}
+  .cta-inner p{color:#C9CEDC;max-width:520px;margin:0 auto 30px;font-size:16px}
+  .cta-inner .btn-primary{background:var(--yellow);color:var(--ink);box-shadow:0 16px 30px -14px rgba(255,201,60,.9)}
+  .cta-inner .btn-primary:hover{box-shadow:0 22px 38px -14px rgba(255,201,60,.95)}
+  .cta-note{margin-top:18px;font-size:13px;color:#9AA3B8;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+  .cta-note span{display:flex;align-items:center;gap:7px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#fff;border-top:1.5px solid var(--line);padding:36px 0 28px}
+  .disclosure{
+    background:var(--cream);border:1.5px dashed var(--line);border-radius:14px;
+    padding:16px 20px;font-size:13px;color:var(--muted);margin-bottom:24px;
+  }
+  .disclosure b{color:var(--ink)}
+  .f-bottom{
+    border-top:1px solid var(--line);padding-top:22px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);
+  }
+
+  /* ---------- MOBILE STICKY CTA ---------- */
+  .mobile-cta{
+    display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+    border-top:1.5px solid var(--line);padding:11px 16px;
+    box-shadow:0 -8px 24px -14px rgba(20,27,45,.4);
+  }
+  .mobile-cta .btn{width:100%;padding:14px}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .products{grid-template-columns:repeat(2,1fr)}
+    .b-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .nav-links{display:none}
+    section{padding:58px 0}
+    .hero{padding:44px 0 34px}
+    .hl{white-space:normal}
+    .hero-actions{flex-direction:column;width:100%;max-width:320px;margin-inline:auto}
+    .hero-actions .btn{width:100%}
+    .products{grid-template-columns:1fr}
+    .b-grid{grid-template-columns:1fr}
+    .cta-inner{padding:44px 24px;border-radius:24px}
+    .mobile-cta{display:block}
+    body{padding-bottom:76px}
+    .countdown-box{width:100%;justify-content:center;gap:12px;padding:14px}
+    .cd-timer{width:100%;justify-content:space-between}
+    .cd-unit{min-width:48px;flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">🎉 PROMOSI PAKAIAN SEKOLAH — <span>JIMAT BERGANDA!</span></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="logo"><div class="mark">🎒</div> SediaSekolah</div>
+    <nav class="nav-links">
+      <a href="#produk">Produk</a>
+      <a href="#kenapa">Kenapa Kami</a>
+    </nav>
+    <a href="#produk" class="nav-cta">Ambil Promosi</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="pill"><span class="dot" aria-hidden="true"></span> Promosi tamat dalam masa terhad</div>
+    <h1>Barang Sekolah Murah <span class="hl">Berkualiti Tinggi</span> Dengan Gaya Baharu!</h1>
+    <p class="lead">Untuk ibu bapa yang mencari pakaian sekolah murah tapi mahu anak selesa dan bergaya — ini senarai kelengkapan sekolah murah dan mesra poket untuk anda.</p>
+
+    <div class="hero-actions">
+      <a href="#produk" class="btn btn-primary">
+        Lihat Semua Promosi
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#kenapa" class="btn btn-ghost">Kenapa SediaSekolah?</a>
+    </div>
+
+    <div class="countdown-box">
+      <div class="cd-label">Harga naik dalam</div>
+      <div class="cd-timer" id="countdown">
+        <div class="cd-unit"><b id="cd-d">00</b><small>Hari</small></div>
+        <div class="cd-unit"><b id="cd-h">00</b><small>Jam</small></div>
+        <div class="cd-unit"><b id="cd-m">00</b><small>Minit</small></div>
+        <div class="cd-unit"><b id="cd-s">00</b><small>Detik</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Voucher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh PayLater</span><span>Ribuan Ulasan Positif</span>
+    <span>Voucher Penghantaran Percuma</span><span>Jaminan Berkualiti</span><span>Ada Diskaun</span><span>Boleh COD</span><span>Boleh PayLater</span><span>Ribuan Ulasan Positif</span>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Pilihan Paling Laris</span>
+      <h2>Kelengkapan Sekolah Kegemaran Tahun Ini</h2>
+      <p>Dipilih berdasarkan penilaian tertinggi dan ulasan terbanyak daripada ribuan pembeli. Klik untuk semak harga terkini.</p>
+    </div>
+
+    <div class="products">
+
+      <!-- 1 -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <span class="badge">Paling Laris</span>
+          <img src="https://down-my.img.susercontent.com/file/my-11134201-820ld-mve3csxre9sa51.webp" alt="DEXWIN BAJU KURUNG PUTIH NILA KAIN LICIN KOSHIBO BAJU KURUNG SEKOLAH 12281" class="product-img" loading="lazy" decoding="async">
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 (6k+)</div>
+          <h3>DEXWIN BAJU KURUNG PUTIH NILA KAIN LICIN KOSHIBO BAJU KURUNG SEKOLAH 12281</h3>
+          <div class="price"><span class="now">RM25.80</span><span class="was">RM25.90</span></div>
+          <a href="https://s.shopee.com.my/5AumYTpmgZ" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
+            Semak Harga di Kedai
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <span class="badge blue">Jimat 47%</span>
+          <img src="https://down-my.img.susercontent.com/file/sg-11134201-7rbkb-loyuqd73hava7b.webp" alt="POWER CAT Baju Kurung Cekak Koshibo Putih Nila School Uniform - White/Size 22-5XL/ Baju Kurung Sekolah Rendah & Menengah" class="product-img" loading="lazy" decoding="async">
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="rating"><span class="stars">★★★★★</span> 4.8 (1,902)</div>
+          <h3>POWER CAT Baju Kurung Cekak Koshibo Putih Nila School Uniform - White/Size 22-5XL/ Baju Kurung Sekolah Rendah & Menengah</h3>
+          <div class="price"><span class="now">RM39.00</span><span class="was">RM69.00</span></div>
+          <a href="https://s.shopee.com.my/5qATLTcTHn" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
+            Semak Harga di Kedai
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <span class="badge green">berbaloia</span>
+          <img src="https://down-my.img.susercontent.com/file/my-11134201-820l4-mve2oxdlvguad9.webp" alt="𝓓𝓮𝔁𝔀𝓲𝓷 Baju Kemeja Putih Sekolah Lengan Pendek Nila White Kain Licin Koshibo Short Sleeves School White Shirt 学校短袖白衣校服滑布" class="product-img" loading="lazy" decoding="async">
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="rating"><span class="stars">★★★★☆</span> 4.7 (864)</div>
+          <h3>𝓓𝓮𝔁𝔀𝓲𝓷 Baju Kemeja Putih Sekolah Lengan Pendek Nila White Kain Licin Koshibo Short Sleeves School White Shirt 学校短袖白衣校服滑布</h3>
+          <div class="price"><span class="now">RM22.50</span><span class="was">RM23.90</span></div>
+          <a href="https://s.shopee.com.my/gSNCJVmed" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
+            Semak Harga di Kedai
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <span class="badge">Kegemaran</span>
+          <img src="https://down-my.img.susercontent.com/file/my-11134207-820lb-mvir85dtfnyf97.webp" alt="🔸Jualan Rahmah Black Cat ~ Baju Kurung Sekolah Rendah / Agama / Menengah / Tudung Kain Licin Koshibo Ironless Uniform" class="product-img" loading="lazy" decoding="async">
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="rating"><span class="stars">★★★★★</span> 4.8 (1,455)</div>
+          <h3>🔸Jualan Rahmah Black Cat ~ Baju Kurung Sekolah Rendah / Agama / Menengah / Tudung Kain Licin Koshibo Ironless Uniform</h3>
+          <div class="price"><span class="now">RM48.79</span><span class="was">RM56.00</span></div>
+          <a href="https://s.shopee.com.my/AKcsiERN2b" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
+            Semak Harga di Kedai
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <span class="badge purple">Bonus</span>
+          <img src="https://down-my.img.susercontent.com/file/8115cf416c88ab6e4bbf937e1f9c8fc2.webp" alt="MU KEMEJA SEKOLAH RENDAH LICIN & COTTON / KEMEJA PUTIH SEKOLAH PANJANG&PENDEK / EASY-IRON PRIMARY SCHOOL UNIFORM" class="product-img" loading="lazy" decoding="async">
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="rating"><span class="stars">★★★★★</span> 4.9 (2,041)</div>
+          <h3>MU KEMEJA SEKOLAH RENDAH LICIN & COTTON / KEMEJA PUTIH SEKOLAH PANJANG&PENDEK / EASY-IRON PRIMARY SCHOOL UNIFORM</h3>
+          <div class="price"><span class="now">RM23.90</span><span class="was">RM42.00</span></div>
+          <a href="https://s.shopee.com.my/1CgPKE6LY" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
+            Semak Harga di Kedai
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card reveal">
+        <div class="card-thumb">
+          <span class="badge blue">Pakej Jimat</span>
+          <img src="https://down-my.img.susercontent.com/file/my-11134207-7ras8-m2adh5qep9kt11@resize_w900_nl.webp" alt="Unisex Kasut Sekolah Hitam Menengah Kasut Sekolah Putih Black School Shoes White School Shoes Kasut Hitam Sekolah Rendah" class="product-img" loading="lazy" decoding="async">
+          <span class="platform-badge" aria-label="Dijual di Shopee">
+            <span class="plat-icon">S</span> Shopee
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="rating"><span class="stars">★★★★☆</span> 4.7 (723)</div>
+          <h3>Unisex Kasut Sekolah Hitam Menengah Kasut Sekolah Putih Black School Shoes White School Shoes Kasut Hitam Sekolah Rendah</h3>
+          <div class="price"><span class="now">RM22.00</span><span class="was">RM45.00</span></div>
+          <a href="https://s.shopee.com.my/5Aumi5sFmH" class="card-btn affiliate-link" rel="nofollow sponsored noopener noreferrer" target="_blank">
+            Semak Harga di Kedai
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- KENAPA -->
+<section id="kenapa" class="benefits">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Kenapa SediaSekolah</span>
+      <h2>Beli dengan Tenang, Sekolah Pun Semangat</h2>
+      <p>Kami hanya mengesyorkan produk yang telah terbukti penilaian dan ulasannya.</p>
+    </div>
+    <div class="b-grid">
+      <div class="b-item reveal">
+        <div class="b-icon">🔍</div>
+        <h3>Dipilih Secara Ketat</h3>
+        <p>Hanya produk dengan penilaian minimum 4.7 dan ulasan positif dimasukkan dalam senarai.</p>
+      </div>
+      <div class="b-item reveal">
+        <div class="b-icon">🚚</div>
+        <h3>Penghantaran Percuma</h3>
+        <p>Bebas kos penghantaran ke seluruh Malaysia untuk produk bertanda promosi (tertakluk pada akaun anda).</p>
+      </div>
+      <div class="b-item reveal">
+        <div class="b-icon">🛡️</div>
+        <h3>Jaminan Berkualiti</h3>
+        <p>Rosak atau tidak seperti diiklankan? Boleh pulangkan dalam masa 15 hari.</p>
+      </div>
+      <div class="b-item reveal">
+        <div class="b-icon">💳</div>
+        <h3>Bayaran Fleksibel</h3>
+        <p>COD, PayLater, pindahan bank, e-dompet, hingga ansuran 0% tanpa kad kredit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="wrap">
+    <div class="cta-inner reveal">
+      <h2>Jangan Sampai Kehabisan!</h2>
+      <p>Stok promosi terhad dan harga akan kembali normal selepas tempoh berakhir. Dapatkan kelengkapan sekolah sekarang.</p>
+      <a href="#produk" class="btn btn-primary">
+        Ambil Promosi Sekarang
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="cta-note">
+        <span>✅ Dapatkan Voucher</span>
+        <span>✅ Selamat &amp; dipercayai</span>
+        <span>✅ Boleh COD</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="disclosure">
+      <b>Pendedahan Affiliate:</b> Halaman ini mengandungi pautan affiliate. Jika anda membeli melalui pautan di halaman ini, kami mungkin menerima komisen kecil tanpa kos tambahan kepada anda. Harga yang anda bayar tetap sama.
+    </div>
+
+    <div class="f-bottom">
+      <div>© 2026 SediaSekolah. Hak cipta terpelihara.</div>
+      <div>Dibina dengan ❤️ untuk ibu bapa — ringankan beban anak-anak ke sekolah</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY CTA -->
+<div class="mobile-cta">
+  <a href="#produk" class="btn btn-primary">🎉 Ambil Promosi Kembali ke Sekolah</a>
+</div>
+
+<script>
+  /* ---------- COUNTDOWN (7 hari ke hadapan, reset automatik) ---------- */
+  (function () {
+    const KEY = 'bts_deadline';
+    let deadline = Number(localStorage.getItem(KEY));
+    const now = Date.now();
+    if (!deadline || deadline < now) {
+      deadline = now + 7 * 24 * 60 * 60 * 1000;
+      localStorage.setItem(KEY, deadline);
+    }
+    const pad = n => String(n).padStart(2, '0');
+    const els = {
+      d: document.getElementById('cd-d'),
+      h: document.getElementById('cd-h'),
+      m: document.getElementById('cd-m'),
+      s: document.getElementById('cd-s')
+    };
+    function tick() {
+      let diff = deadline - Date.now();
+      if (diff <= 0) {
+        deadline = Date.now() + 7 * 24 * 60 * 60 * 1000;
+        localStorage.setItem(KEY, deadline);
+        diff = deadline - Date.now();
+      }
+      const total = Math.floor(diff / 1000);
+      els.d.textContent = pad(Math.floor(total / 86400));
+      els.h.textContent = pad(Math.floor(total % 86400 / 3600));
+      els.m.textContent = pad(Math.floor(total % 3600 / 60));
+      els.s.textContent = pad(total % 60);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 60) + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- AFFILIATE LINKS (sumber tunggal, kemas kini di sini) ---------- */
+  const AFFILIATE_LINKS = {
+    0: 'https://s.shopee.com.my/5AumYTpmgZ',
+    1: 'https://s.shopee.com.my/5qATLTcTHn',
+    2: 'https://s.shopee.com.my/gSNCJVmed',
+    3: 'https://s.shopee.com.my/AKcsiERN2b',
+    4: 'https://s.shopee.com.my/1CgPKE6LY',
+    5: 'https://s.shopee.com.my/5Aumi5sFmH'
+  };
+  document.querySelectorAll('.affiliate-link').forEach((a, i) => {
+    if (AFFILIATE_LINKS[i]) a.href = AFFILIATE_LINKS[i];
+  });
+</script>
+</body>
+</html>
